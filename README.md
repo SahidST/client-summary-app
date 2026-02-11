@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Client Summary App
 
-## Getting Started
+A full-stack web application where users can create and manage templates and client entries, then view them together on a summary page.
 
-First, run the development server:
+## How to Install and Run the Application
+
+### Prerequisites
+- Node.js 16+ installed
+- npm or yarn
+- Git
+
+### Installation Steps
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/SahidST/client-summary-app.git
+cd client-summary-app
+
+# 2. Install dependencies
+npm install
+
+# 3. Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# 4. Open in browser
+http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The SQLite database (app.db) is created automatically on first run.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tech Stack Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Component | Technology |
+|-----------|------------|
+| Frontend | Next.js 16 + React 19 |
+| Backend | Next.js API Routes |
+| Database | SQLite 3 (better-sqlite3) |
+| Authentication | httpOnly Cookies + bcryptjs |
+| Styling | Minimal CSS |
 
-## Learn More
+**Key Dependencies:**
+- **better-sqlite3**: File-based SQL database
+- **bcryptjs**: Password hashing (10-round salt)
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture Decisions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Database: SQLite
+Chose SQLite because it requires zero setup, stores data in a file within the project, and needs no paid subscriptions. **Trade-off:** Not suitable for high concurrency, but perfect for this single-user application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Authentication: Cookies + Sessions
+Used httpOnly cookies for secure, session-based authentication. httpOnly flag prevents XSS attacks, and SameSite=Lax prevents CSRF attacks. **Alternative:** JWT tokens would require more complex refresh logic.
 
-## Deploy on Vercel
+### API Design: REST
+Built RESTful endpoints following standard patterns (GET, POST, PUT, DELETE) on `/api/templates`, `/api/clients`, `/api/summary`. Simple, intuitive, and easy to test.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### State Management: React Hooks
+Used only `useState` and `useEffect` without external libraries (no Redux). Lightweight, clear data flow, and appropriate for 6-page application. Each page fetches its own data on mount.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## What Would Be Improved With More Time
+
+With 2–3 additional hours, I would:
+
+- **Mobile Responsiveness**: Add CSS media queries and a hamburger menu for better mobile experience
+- **Enhanced Features**: Implement email notifications and PDF export functionality for summaries
+- **Production Readiness**: Add rate limiting on API endpoints plus automated daily database backups
+
